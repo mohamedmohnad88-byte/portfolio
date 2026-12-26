@@ -295,8 +295,14 @@ body.en .step{--dir:right}
 
 /* ===== responsive ===== */
 @media (max-width:1080px){
-  .hero-inner{grid-template-columns:1fr;gap:48px}
-  .orbit{max-width:340px;order:-1}
+  .hero-inner{display:flex;flex-direction:column;gap:0}
+  .hero-inner > div:not(.orbit){display:contents}
+  .hero-inner .pill{order:1;align-self:flex-start}
+  .hero-inner h1.hero-title{order:2}
+  .hero-inner .hero-sub{order:3}
+  .hero-inner .orbit{order:4;max-width:240px;margin:30px auto 6px}
+  .hero-inner .hero-cta{order:5;margin-top:26px}
+  .hero-inner .hero-meta{order:6}
   .about{grid-template-columns:1fr}
   .links{grid-template-columns:1fr}
 }
@@ -310,7 +316,7 @@ body.en .step{--dir:right}
   .hero-meta{gap:18px}
 }
 @media (max-width:700px){
-  .orbit{max-width:252px}
+  .hero-inner .orbit{max-width:196px;margin:26px auto 4px}
   .tag-f{font-size:9px;letter-spacing:.12em;padding:4px 9px}
   .tag-f.a{inset-inline-start:2%}
   .tag-f.b{inset-inline-end:2%}
@@ -345,6 +351,30 @@ body.en .hero-sub,body.en .sec-note,body.en .about-copy p{line-height:1.7}
 body.en .btn .arr{transform:scaleX(-1)}
 body.en .btn:hover .arr{transform:scaleX(-1) translateX(-4px)}
 body.en .card-foot > span[aria-hidden]{display:inline-block;transform:scaleX(-1)}
+
+/* ===== editing: honest single line until clips exist ===== */
+.vid-wrap{position:relative}
+.vid-empty{display:flex;align-items:center;gap:clamp(14px,2.4vw,26px);flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.6vw,26px) clamp(18px,2.6vw,30px);
+  background:linear-gradient(90deg,rgba(255,90,43,.07),transparent 55%),var(--bg-soft)}
+.ve-badge{flex:none;font-family:var(--latin);font-size:11px;letter-spacing:.14em;color:var(--accent);
+  border:1px solid rgba(255,90,43,.4);border-radius:8px;padding:8px 10px;background:rgba(255,90,43,.06)}
+.vid-empty p{flex:1 1 340px;color:var(--muted);font-size:14.5px;line-height:1.85;margin:0}
+.ve-link{flex:none;display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;
+  font-size:14px;color:var(--ink);border-bottom:1px solid var(--line-strong);padding-bottom:3px;
+  transition:color .25s,border-color .25s}
+.ve-link:hover{color:var(--accent);border-color:var(--accent)}
+body.en .ve-link svg{transform:scaleX(-1)}
+
+/* ===== editing: real clip cards (rendered from CLIPS in app.js) ===== */
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;background:#0c0c10}
+.vid .unmute{position:absolute;top:16px;inset-inline-end:16px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line-strong);background:rgba(8,8,10,.6);backdrop-filter:blur(8px);color:var(--ink);
+  border-radius:999px;padding:7px 12px;font-family:var(--latin);font-size:10.5px;letter-spacing:.12em;cursor:pointer;
+  transition:border-color .25s,background .25s,color .25s}
+.vid .unmute:hover{border-color:var(--accent);color:var(--accent)}
+.vid .unmute.on{background:var(--accent);border-color:var(--accent);color:#0d0d0f}
+.vid-grid[hidden]{display:none}
 
 </style>
 </head>
@@ -530,24 +560,17 @@ body.en .card-foot > span[aria-hidden]{display:inline-block;transform:scaleX(-1)
           شغل CapCut، مبني للفيد: قطع سريع، كابشنز تتقرأ، وقطع واقع على الإيقاع.
         </p>
       </div>
-      <div class="vid-grid">
-        <div class="vid" data-rv>
-          <span class="halo" aria-hidden="true"></span>
-          <span class="k">9:16 / REELS</span>
-          <h3 data-en="Reels &amp; TikTok">ريلز وتيك توك</h3>
-          <p data-en="Trimming, ordering the shots, and keeping the pace from the first second to the last.">تقفيل المقاطع وترتيبها، والحفاظ على الإيقاع من أول ثانية لآخرها.</p>
-        </div>
-        <div class="vid" data-rv data-d="1">
-          <span class="halo" aria-hidden="true"></span>
-          <span class="k">CAPTIONS</span>
-          <h3 data-en="Captions &amp; subtitles">كابشنز وسب تايتلز</h3>
-          <p data-en="Text on screen that is readable on a phone, timed to the voice, without covering the frame.">نص على الشاشة بيتقرأ على الموبايل، متوقّت مع الصوت، ومش مغطي الصورة.</p>
-        </div>
-        <div class="vid" data-rv data-d="2">
-          <span class="halo" aria-hidden="true"></span>
-          <span class="k">SOUND SYNC</span>
-          <h3 data-en="Music &amp; sound sync">سينك مع الموسيقى</h3>
-          <p data-en="Cutting on the beat, working with trending sounds, and matching the mood of the track.">قطع على البيت، شغل مع أصوات التريند، ومزاج الفيديو ماشي مع التراك.</p>
+      <div class="vid-wrap" data-rv>
+        <div class="vid-grid" id="vidGrid" hidden></div>
+        <div class="vid-empty" id="vidEmpty">
+          <span class="ve-badge">9:16</span>
+          <p data-en="Editing is separate work from the websites, and nothing is embedded on this page yet. Want to see clips? Ask me on Telegram and I'll send them over.">
+            المونتاج شغل منفصل عن المواقع، ومفيش مقاطع متحطّة على الصفحة دي دلوقتي. عايز تشوف مقاطع؟ اطلبها مني على تيليجرام وأنا أبعتهالك.
+          </p>
+          <a class="ve-link" href="https://t.me/ump_h" target="_blank" rel="noopener">
+            <span data-en="Ask for the clips">اطلب المقاطع</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
       </div>
     </div>
@@ -655,6 +678,12 @@ body.en .card-foot > span[aria-hidden]{display:inline-block;transform:scaleX(-1)
 </footer>
 
 <script>
+/* ===== CLIPS: drop edited clips in here and they render as playing previews =====
+   Each entry: { src:'assets/clip-1.mp4', poster:'assets/clip-1.jpg' (optional),
+                 tag:'9:16 / REELS', ar:'العنوان', en:'Title', dar:'الوصف', den:'Description' }
+   The files go in assets/ next to index.html. Leave the list empty and the
+   section shows one honest line instead of empty cards. */
+var CLIPS = [];
 (function () {
   'use strict';
   var docEl = document.documentElement;
@@ -668,8 +697,10 @@ body.en .card-foot > span[aria-hidden]{display:inline-block;transform:scaleX(-1)
   var btnAr = document.getElementById('lang-ar');
   var btnEn = document.getElementById('lang-en');
 
+  var isEn = false;
   function setLang(lang) {
     var en = lang === 'en';
+    isEn = en;
     docEl.setAttribute('lang', en ? 'en' : 'ar');
     docEl.setAttribute('dir', en ? 'ltr' : 'rtl');
     body.classList.toggle('en', en);
@@ -767,6 +798,57 @@ body.en .card-foot > span[aria-hidden]{display:inline-block;transform:scaleX(-1)
       orbit.style.transform = 'translate(' + (x * 16) + 'px,' + (y * 16) + 'px)';
     }, { passive: true });
   }
+
+  /* ---------- editing clips ---------- */
+  (function () {
+    var grid = document.getElementById('vidGrid');
+    var empty = document.getElementById('vidEmpty');
+    if (!grid) return;
+    if (!CLIPS.length) {
+      grid.hidden = true;
+      if (empty) empty.hidden = false;
+      return;
+    }
+    grid.hidden = false;
+    if (empty) empty.hidden = true;
+    CLIPS.forEach(function (c, i) {
+      var card = document.createElement('div');
+      card.className = 'vid';
+      card.setAttribute('data-rv', '');
+      if (i) card.setAttribute('data-d', String(i));
+      var v = document.createElement('video');
+      v.src = c.src;
+      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.setAttribute('preload', 'metadata');
+      if (c.poster) v.poster = c.poster;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'unmute';
+      btn.textContent = 'UNMUTE';
+      btn.addEventListener('click', function () {
+        v.muted = !v.muted;
+        btn.classList.toggle('on', !v.muted);
+        btn.textContent = v.muted ? 'UNMUTE' : 'MUTE';
+        if (!v.muted) v.play().catch(function () {});
+      });
+      var k = document.createElement('span');
+      k.className = 'k';
+      k.textContent = c.tag || '';
+      var h = document.createElement('h3');
+      h.textContent = c.ar || '';
+      h.setAttribute('data-ar', c.ar || '');
+      h.setAttribute('data-en', c.en || c.ar || '');
+      var pEl = document.createElement('p');
+      pEl.textContent = c.dar || '';
+      pEl.setAttribute('data-ar', c.dar || '');
+      pEl.setAttribute('data-en', c.den || c.dar || '');
+      card.appendChild(v); card.appendChild(btn); card.appendChild(k); card.appendChild(h); card.appendChild(pEl);
+      grid.appendChild(card);
+      els.push(k, h, pEl);
+      if (isEn) { h.innerHTML = h.getAttribute('data-en'); pEl.innerHTML = pEl.getAttribute('data-en'); }
+    });
+  })();
 
   /* ---------- smooth anchors ---------- */
   [].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function (a) {
