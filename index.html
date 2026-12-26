@@ -37,7 +37,7 @@ ul{margin:0;padding:0;list-style:none}
   --accent:#ff3d0f; --accent-dim:rgba(255,61,15,.5);
   --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
   --pad:clamp(18px,4.4vw,76px);
-  --d1:clamp(2.85rem,7.5vw,7rem);
+  --d1:clamp(2.4rem,5.75vw,6.2rem);
   --ff-disp:'Kufi Display','Alexandria','Space Grotesk',system-ui,sans-serif;
   --d2:clamp(1.95rem,4.3vw,3.5rem);
   --d3:clamp(1.35rem,2.3vw,2rem);
@@ -46,9 +46,11 @@ ul{margin:0;padding:0;list-style:none}
 }
 
 /* ============ TEXTURE ============ */
-.grain{position:fixed;inset:-50%;z-index:9000;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");animation:grainShift 6s steps(6) infinite;will-change:transform}
+.grain{position:fixed;inset:-50%;z-index:9000;pointer-events:none;opacity:.078;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");animation:grainShift 6s steps(6) infinite;will-change:transform}
 @keyframes grainShift{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
-.vignette{position:fixed;inset:0;z-index:8990;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 38%,rgba(0,0,0,.55) 100%)}
+.vignette{position:fixed;inset:0;z-index:8990;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 32%,rgba(0,0,0,.62) 100%)}
+.film-light{position:fixed;inset:-32%;z-index:8985;pointer-events:none;will-change:transform;background:radial-gradient(38% 44% at 64% 26%,rgba(255,61,15,.11),transparent 70%),radial-gradient(34% 42% at 22% 78%,rgba(96,170,255,.05),transparent 72%);animation:lightDrift 28s ease-in-out infinite alternate}
+@keyframes lightDrift{0%{transform:translate3d(-4%,-2%,0) rotate(-2deg) scale(1.05)}100%{transform:translate3d(5%,3%,0) rotate(2deg) scale(1.14)}}
 .scroll-prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:9100;background:transparent}
 .scroll-prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--accent)}
 
@@ -157,8 +159,9 @@ html[lang="en"] .lang .a{color:var(--dim)}
 .avail i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent-dim);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,61,15,.5)}70%{box-shadow:0 0 0 9px rgba(255,61,15,0)}100%{box-shadow:0 0 0 0 rgba(255,61,15,0)}}
 .hero-title{font-family:var(--ff-disp);font-size:var(--d1);font-weight:900;line-height:1.16;letter-spacing:0}
-.hero-title .line{padding-bottom:.12em;padding-top:.05em;margin-bottom:-.05em}
-.hero-title .line>span{white-space:nowrap}
+@media (min-width:641px){.hero-title{padding-inline-end:clamp(0px,27vw,420px)}}
+.hero-title .line{padding-bottom:.3em;padding-top:.1em;margin-bottom:-.2em}
+.hero-title .line>span,.hero-title .line>em{white-space:nowrap}
 .hero-title .ch,.hero-title .w{display:inline-block;will-change:transform}
 .hero-title em{font-style:normal;color:transparent;-webkit-text-stroke:1.7px var(--accent);transition:color .7s var(--ease),-webkit-text-stroke-color .7s var(--ease)}
 .hero-title:hover em,.hero-title:focus-within em,.hero-title em.is-fill{color:var(--accent);-webkit-text-stroke-color:transparent}
@@ -365,13 +368,14 @@ html[dir="rtl"] .wbar i{transform-origin:100% 50%}
   .hmeta b{font-size:1rem}
 }
 @media (max-width:640px){
-  :root{--d1:clamp(2.5rem,11.6vw,3.6rem);--d2:clamp(1.8rem,8vw,2.4rem)}
+  :root{--d1:clamp(1.95rem,8.9vw,3.1rem);--d2:clamp(1.7rem,7.4vw,2.3rem)}
   .hero{min-height:100svh;justify-content:flex-start}
-  .hero-canvas{height:44vh;top:0;bottom:auto;width:100%;inset-inline:0}
+  .hero-canvas{height:42vh;top:0;bottom:auto;width:100%;inset-inline:0}
   .hero::after{background:linear-gradient(180deg,rgba(6,6,7,.5) 0%,rgba(6,6,7,.05) 22%,var(--ink) 46%)}
   .hero-inner{padding-top:0;display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh}
-  .hero-top{margin-top:calc(46vh - 10px);margin-bottom:14px;gap:10px}
+  .hero-top{margin-top:calc(43.5vh - 10px);margin-bottom:12px;gap:10px}
   .hero-title{font-size:var(--d1)}
+  .phone-glow{inset:-30% -14%}
   .hero-sub{font-size:.92rem;line-height:1.8}
   .hero-foot{margin-top:22px;padding-top:14px;gap:14px}
   .hmeta{gap:20px}
@@ -402,18 +406,26 @@ html[dir="rtl"] .sec-top i{transform-origin:100% 50%;background:linear-gradient(
 html[lang="en"] .hero-title,html[lang="en"] .h2,html[lang="en"] .c-title,html[lang="en"] .pcard h3,html[lang="en"] .panel-top h3{
   font-family:'Space Grotesk','Kufi Display',sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1.0}
 html[lang="en"] .hero-title{letter-spacing:-.055em}
-html[lang="en"] .hero-title .line{padding-bottom:.06em;padding-top:0}
+html[lang="en"] .hero-title .line{padding-bottom:.18em;padding-top:.04em;margin-bottom:-.14em}
 /* gradient sweep on interactive words */
 .nav-links a span{background-image:linear-gradient(90deg,var(--paper) 0%,var(--accent) 42%,var(--paper) 88%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .8s var(--ease)}
 .nav-links a:hover span,.nav-links a:focus-visible span{background-position:0% 0}
 .link-card b{background-image:linear-gradient(90deg,var(--faint) 0%,var(--accent) 45%,var(--faint) 90%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .8s var(--ease)}
 .link-card:hover b{background-position:0% 0}
 @media (prefers-reduced-motion: reduce){.hero-title em,.c-title em{color:var(--accent)!important;-webkit-text-stroke-color:transparent!important}}
+
+/* ============ FILM TYPE + WHATSAPP ============ */
+.hero-title em,.c-title em{text-shadow:1.6px 0 rgba(255,61,15,.32),-1.6px 0 rgba(90,190,255,.18)}
+.btn-wa{gap:8px}
+.btn-wa .wa-num,.link-wa .wa-num{font-family:var(--mono);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.link-wa b{color:var(--accent)}
+@media (prefers-reduced-motion: reduce){.film-light{animation:none}}
 </style>
 </head>
 <body class="ar">
 
 <div class="grain" aria-hidden="true"></div>
+  <div class="film-light" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 <div class="scroll-prog" aria-hidden="true"><i id="progBar"></i></div>
 
@@ -489,15 +501,16 @@ html[lang="en"] .hero-title .line{padding-bottom:.06em;padding-top:0}
         <span class="avail"><i aria-hidden="true"></i><span data-en="Available for new projects">متاح لمشاريع جديدة</span></span>
       </div>
       <h1 class="hero-title" id="heroTitle">
-        <span class="line"><span data-en="Websites">مواقع</span></span>
-        <span class="line"><span data-en="you watch,">بتتفرج عليها،</span></span>
-        <span class="line"><em><span data-en="not close.">مش بتقفلها.</span></em></span>
+        <span class="line"><span data-en="One page.">صفحة واحدة.</span></span>
+        <span class="line"><span data-en="That gets replies.">اللي دخل يكلمك.</span></span>
+        <span class="line"><em><span data-en="Not a scroll-past.">مش يتفرج ويمشي.</span></em></span>
       </h1>
-      <p class="hero-sub" data-en="I'm Mohannad. I build websites and pages from scratch — design, motion, code — and edit short-form video for Reels and TikTok. Built for the phone first, then for the big screen.">أنا مهند. ببني مواقع وصفحات من الصفر — تصميم، حركة، وكود — وبعمل مونتاج فيديو قصير للريلز والتيك توك. الشغل بيتظبط على الموبايل الأول، وبعدين على الشاشة الكبيرة.</p>
+      <p class="hero-sub" data-en="Websites and landing pages built from scratch: design, motion, code. For small businesses, portfolios, and products that sell online. You get a working link that opens on a phone first.">مواقع وصفحات هبوط بتتبني من الصفر: تصميم، حركة، وكود. لأصحاب المشاريع والبورتفوليو والمنتجات اللي بتبيع أونلاين. تستلم لينك شغال، بيتفتح على الموبايل الأول.</p>
       <div class="hero-cta">
         <a class="btn btn-fill magnetic" href="#work" data-cur="SCROLL"><span data-en="See the work">شوف الأعمال</span>
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn btn-ghost magnetic" href="https://t.me/ump_h" target="_blank" rel="noopener" data-cur="OPEN"><span data-en="Message me on Telegram">كلمني على تيليجرام</span></a>
+        <a class="btn btn-ghost btn-wa magnetic" data-wa href="#" target="_blank" rel="noopener" data-cur="SEND"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.05.24-3.5-.73-2.95-1.16-4.82-4.2-4.97-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.71-.17 1.39z"/></svg><span class="wa-lbl" data-en="WhatsApp">واتساب</span> <span class="wa-num" dir="ltr"></span></a>
       </div>
       <div class="hero-foot">
         <div class="hmeta">
@@ -543,7 +556,7 @@ html[lang="en"] .hero-title .line{padding-bottom:.06em;padding-top:0}
       <div class="work-head">
         <div>
           <span class="lbl">02 — <span data-en="Selected work">أعمال مختارة</span></span>
-          <h2 class="h2" style="margin-top:12px" data-en="Real sites, live on the internet.">مواقع حقيقية، شغالة على النت.</h2>
+          <h2 class="h2" style="margin-top:12px" data-en="Live work. Open it and check.">شغل منشور. افتحه واتأكد.</h2>
         </div>
         <div class="work-count" dir="ltr"><b id="wIdx">01</b><span>/</span><span class="wc-tot">04</span></div>
       </div>
@@ -625,13 +638,13 @@ html[lang="en"] .hero-title .line{padding-bottom:.06em;padding-top:0}
     <div class="edit-wrap">
       <div class="edit-copy">
         <span class="lbl">03 — <span data-en="Editing">مونتاج</span></span>
-        <h2 class="h2" data-en="Short-form video that holds.">مونتاج فيديو قصير بيمسك المشاهد.</h2>
-        <p data-en="Edited in CapCut, built for the feed: fast cuts, readable captions, and cuts that land on the beat.">شغل CapCut، مبني للفيد: قطع سريع، كابشنز تتقرأ، وقطع واقع على الإيقاع.</p>
+        <h2 class="h2" data-en="9:16 cuts that land on the beat.">مقاطع ٩:١٦ بتتقطع على الإيقاع.</h2>
+        <p data-en="CapCut. Reels and TikTok: captions you can read with the sound off, cuts on the beat, no dead air.">CapCut. مقاطع للريلز والتيك توك: كابشن بيتقرأ من غير صوت، قطع واقع على البيت، ومن غير ثانية ميتة.</p>
         <div class="vid-wrap">
           <div class="vid-grid" id="vidGrid" hidden></div>
           <div class="vid-empty" id="vidEmpty">
             <span class="ve-badge">9:16</span>
-            <p data-en="Editing is separate work from the websites, and nothing is embedded on this page yet. Want to see clips? Ask me on Telegram and I'll send them over.">المونتاج شغل منفصل عن المواقع، ومفيش مقاطع متحطّة على الصفحة دي دلوقتي. عايز تشوف مقاطع؟ اطلبها مني على تيليجرام وأنا أبعتهالك.</p>
+            <p data-en="Editing is separate work from the websites, and no clips are embedded here yet. Want to see real ones? Ask on Telegram and I'll send them.">المونتاج شغل منفصل عن المواقع، ومفيش مقاطع محطوطة على الصفحة دي. عايز تشوف شغل حقيقي؟ اطلب المقاطع على تيليجرام وأنا أبعتهالك.</p>
             <a class="ve-link" href="https://t.me/ump_h" target="_blank" rel="noopener" data-cur="SEND"><span data-en="Ask for the clips">اطلب المقاطع</span>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
@@ -656,12 +669,12 @@ html[lang="en"] .hero-title .line{padding-bottom:.06em;padding-top:0}
     <div class="proc-head">
       <div>
         <span class="lbl">04 — <span data-en="How I work">طريقة الشغل</span></span>
-        <h2 class="h2" style="margin-top:12px" data-en="From the first message to a live site.">من أول كلام لحد ما الموقع يطلع.</h2>
+        <h2 class="h2" style="margin-top:12px" data-en="From the first message to a working link.">من أول رسالة لحد ما اللينك يشتغل.</h2>
       </div>
       <span class="lbl" data-en="04 STEPS">٤ خطوات</span>
     </div>
     <div class="stack" id="stack">
-      <article class="pcard"><span class="n">01</span><h3 data-en="We agree on what it does">نتفق على الشغل نفسه</h3><p data-en="Who visits the site, what they should do there, and which pages it needs. Before any code.">مين اللي هيزور الموقع، بيعمل إيه فيه، وإيه الصفحات اللي محتاجها. قبل أي سطر كود.</p></article>
+      <article class="pcard"><span class="n">01</span><h3 data-en="We agree on what it does">نتفق على الشغل نفسه</h3><p data-en="Who visits, what they should do there, which pages it needs. Before any code.">مين هيزور الموقع، بيعمل إيه فيه، وإيه الصفحات اللي محتاجها. قبل أي سطر كود.</p></article>
       <article class="pcard"><span class="n">02</span><h3 data-en="I build it and send a live link">أبني وأوريك لينك شغال</h3><p data-en="You get a working link, not a picture of a design. You open it on your own phone and judge it there.">تستلم لينك شغال، مش صورة تصميم. تفتحه على موبايلك وتحكم عليه من هناك.</p></article>
       <article class="pcard"><span class="n">03</span><h3 data-en="We change what you don't like">بنعدل لحد ما ترضى</h3><p data-en="Changes on anything that isn't working for you, until it's right. No surprises at the end.">تعديلات على أي حاجة مش عاجباك، لحد ما تبقى زي ما تحب. من غير مفاجآت في الآخر.</p></article>
       <article class="pcard"><span class="n">04</span><h3 data-en="It goes live, and I stay reachable">بننشر، وأنا موجود بعدها</h3><p data-en="Published on your own domain or GitHub Pages. I show you how to change the content yourself, and I'm around if something breaks.">النشر على الدومين بتاعك أو على GitHub Pages. أوريك تظبط المحتوى بنفسك، وأفضل موجود لو حصلت مشكلة.</p></article>
@@ -684,14 +697,14 @@ html[lang="en"] .hero-title .line{padding-bottom:.06em;padding-top:0}
         <div class="cap"><span>code / art</span><span>egypt</span></div>
       </div>
       <div class="about-copy">
-        <span class="lbl">05 — <span data-en="About">عني</span></span>
-        <h2 class="h2" data-en="Self-taught, and shipping.">بتعلم بنفسي، وبطلّع شغل.</h2>
-        <p data-split-words data-en="I'm Mohannad Mohamed, from Egypt. Final year of secondary school, science stream, heading to a computer science degree next year. I build sites and small tools with code, and I use AI coding tools to get to a better result faster — not to skip the work.">أنا مهند محمد، من مصر. في آخر سنة ثانوي (علمي علوم)، وداخل حاسبات السنة الجاية. ببني مواقع وأدوات صغيرة بالكود، وبستخدم أدوات الذكاء الاصطناعي عشان أوصل لنتيجة أحسن وأسرع — مش عشان أتهرب من الشغل.</p>
-        <p data-split-words data-en="What I care about: the page should feel made by a hand, not pulled from a template. Motion with a reason, real details, and speed on a phone. Everything on this page is live — open it and check.">اللي بيهمّني: الصفحة تحس إنها معمولة بإيد، مش مسحوبة من قالب. حركة ليها سبب، تفاصيل حقيقية، وسرعة على الموبايل. وكل حاجة في الصفحة دي منشورة فعلاً — افتحها واتأكد.</p>
-        <p data-en="Outside of work: cybersecurity, code art and ASCII, and game development.">برّه الشغل: أمن المعلومات، الكود آرت وASCII، وتطوير الألعاب.</p>
+        <span class="lbl">05 — <span data-en="The method">الطريقة</span></span>
+        <h2 class="h2" data-en="What is actually inside the build.">من جوه الشغل.</h2>
+        <p data-split-words data-en="Every site here is built by hand: HTML, CSS and JavaScript, plus Three.js and WebGL where the motion needs them. No page-builder templates, no theme doing the work.">كل موقع هنا مبني بإيد: HTML وCSS وJavaScript، وThree.js وWebGL لما الحركة تحتاجهم. مفيش قوالب جاهزة، ومفيش ثيم بيعمل الشكل بدالك.</p>
+        <p data-split-words data-en="Pages are built for the phone first and then widened for the big screen. The motion is written in GSAP, the video is cut in CapCut, and every project on this page is live — open it and check.">الصفحات بتتبني على الموبايل الأول، وبعدين تتوسّع للشاشة الكبيرة. الحركة بتتكتب بـGSAP، والفيديو بيتقطع على CapCut. وكل مشروع على الصفحة دي منشور — افتحه واتأكد.</p>
+        
         <div class="facts">
           <div><span data-en="Based in">المكان</span><b data-en="Egypt">مصر</b></div>
-          <div><span data-en="Graduating">التخرج</span><b>2027</b></div>
+          <div><span data-en="You get">التسليم</span><b data-en="A working link">لينك شغال</b></div>
           <div><span data-en="Languages">اللغات</span><b data-en="Arabic · English">عربي · إنجليزي</b></div>
           <div><span data-en="Tools">الأدوات</span><b>HTML · JS · Three.js · CapCut</b></div>
         </div>
@@ -703,11 +716,12 @@ html[lang="en"] .hero-title .line{padding-bottom:.06em;padding-top:0}
   <section class="contact" id="contact">
     <div class="c-inner">
       <span class="lbl">06 — <span data-en="Contact">تواصل</span></span>
-      <h2 class="c-title" id="cTitle"><span data-en="Got an idea?">عندك فكرة موقع؟</span> <em data-en="Let's start.">خلينا نبدأ.</em></h2>
-      <p data-en="Tell me what the site should do and who it's for. I'll tell you the fastest way to build it — and what it costs before anything starts.">قوللي الموقع بيعمل إيه ولمين، وأنا أقولك أسرع طريقة نعمله بيها — والسعر قبل ما نبدأ أي حاجة.</p>
+      <h2 class="c-title" id="cTitle"><span data-en="Got a project?">عندك مشروع؟</span> <em data-en="Send me the details.">ابعتلي التفاصيل.</em></h2>
+      <p data-en="Tell me what the site should do and who it's for. I'll tell you the fastest way to build it, and what it costs before anything starts.">قوللي الموقع بيعمل إيه ولمين. أنا أقولك أسرع طريقة نعمله بيها، والسعر قبل ما نبدأ أي حاجة.</p>
       <a class="btn btn-fill btn-lg magnetic" href="https://t.me/ump_h" target="_blank" rel="noopener" data-cur="SEND"><span data-en="Message me on Telegram">كلمني على تيليجرام</span>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="links">
+        <a class="link-card link-wa" data-wa href="#" target="_blank" rel="noopener" data-cur="SEND"><div><b>WHATSAPP</b><span class="wa-num" dir="ltr"></span></div><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.94 1.35-.54.05-1.05.24-3.5-.73-2.95-1.16-4.82-4.2-4.97-4.4-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.71-.17 1.39z"/></svg></span></a>
         <a class="link-card" href="https://t.me/ump_h" target="_blank" rel="noopener" data-cur="OPEN"><div><b>TELEGRAM</b><span>@ump_h</span></div><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <a class="link-card" href="https://www.tiktok.com/@ump_l" target="_blank" rel="noopener" data-cur="OPEN"><div><b>TIKTOK</b><span>@ump_l</span></div><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <a class="link-card" href="https://github.com/mohamedmohnad88-byte" target="_blank" rel="noopener" data-cur="OPEN"><div><b>GITHUB</b><span>mohamedmohnad88-byte</span></div><span class="ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -1517,10 +1531,52 @@ html[lang="en"] .hero-title .line{padding-bottom:.06em;padding-top:0}
   ems.forEach(function (e) { io.observe(e); });
 })();
 
+/* ================= FILM — cuts, depth, camera ================= */
+(function () {
+  'use strict';
+  var doc = document;
+  if (!window.gsap || !window.ScrollTrigger) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* sections arrive like cuts: a hard wipe, not a polite fade */
+  ['.work-head', '.edit-copy', '.proc-head', '.about-copy', '.c-inner'].forEach(function (sel) {
+    gsap.utils.toArray(sel).forEach(function (el) {
+      gsap.fromTo(el, { clipPath: 'inset(0 0 100% 0)', y: 26 },
+        { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 0.64, ease: 'expo.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+  });
+  gsap.utils.toArray('.pcard, .panel, .link-card, .vid-empty').forEach(function (el, i) {
+    gsap.fromTo(el, { y: 48, opacity: 0, skewY: 1.2 },
+      { y: 0, opacity: 1, skewY: 0, duration: 0.72, ease: 'expo.out', delay: (i % 4) * 0.05,
+        scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+  });
+
+  /* depth between layers: hero type drifts, the block gets a slow camera push */
+  gsap.utils.toArray('#heroTitle .line').forEach(function (l, i) {
+    gsap.to(l, { yPercent: -7 - i * 6, ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.9 } });
+  });
+  gsap.to('.hero-cta', { yPercent: -16, opacity: 0.15, ease: 'none',
+    scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
+  if (window.matchMedia('(min-width: 1000px)').matches) {
+    gsap.fromTo('.portrait', { yPercent: -50 }, { yPercent: -57, ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.1 } });
+  }
+})();
+
 /* ================= PORTRAIT — two-layer reveal (him / Deadpool) ================= */
 (function () {
   'use strict';
   var doc = document;
+  /* ---- WhatsApp: the number lives here and nowhere else ---- */
+  var WA = { intl: '201143563348', local: '01143563348' };
+  [].slice.call(doc.querySelectorAll('[data-wa]')).forEach(function (a) {
+    a.setAttribute('href', 'https://wa.me/' + WA.intl);
+    var n = a.querySelector('.wa-num');
+    if (n) n.textContent = WA.local;
+  });
   var fig = doc.getElementById('portrait');
   if (!fig) return;
   var box = doc.getElementById('pbox'), cv = doc.getElementById('pgl'),
