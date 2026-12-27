@@ -1732,6 +1732,15 @@ html[lang="en"] .footer-word { font-size: clamp(1.5rem, 7.4vw, 7.1rem); line-hei
 .clock-time { font-family: var(--font-mono); font-size: .8125rem; letter-spacing: .04em; color: var(--paper); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 html[lang="en"] .footer-clock .lbl { letter-spacing: .08em; }
 
+/* contact headline: leaves a pocket at the inline-start of the last line,
+   where the mascot stands (RTL: left, LTR: right) */
+@media (max-width: 599px) {
+  .contact .contact-title {
+    padding-inline-end: 3.3rem;
+    font-size: clamp(1.95rem, 7.2vw, 8.6rem);
+  }
+}
+
 /* ==========================================================================
    SMALL-SCREEN TWEAKS
    ========================================================================== */
@@ -2012,8 +2021,8 @@ html[lang="en"] .footer-clock .lbl { letter-spacing: .08em; }
     <div class="wrap edit-grid">
       <div class="edit-copy">
         <p class="lbl"><span class="num">02</span><span class="lbl-rule" aria-hidden="true"></span><span data-en="Editing">المونتاج</span></p>
-        <h2 class="sec-title edit-title" id="edit-title" data-en="9:16. On the beat. <em>Readable on mute.</em>">٩:١٦. على الإيقاع. <em>بتتقرا من غير صوت.</em></h2>
-        <p class="edit-lead" data-en="Short-form video edited in CapCut for Reels and TikTok: vertical 9:16 frames, cuts that land on the beat, and captions you can read with the sound off.">مونتاج CapCut للريلز والتيك توك: مقاطع ٩:١٦، قطع واقع على البيت، وكابشن يتقرا من غير صوت.</p>
+        <h2 class="sec-title edit-title" id="edit-title" data-en="9:16. On the beat. <em>Readable on mute.</em>">9:16. على الإيقاع. <em>بتتقرا من غير صوت.</em></h2>
+        <p class="edit-lead" data-en="Short-form video edited in CapCut for Reels and TikTok: vertical 9:16 frames, cuts that land on the beat, and captions you can read with the sound off.">مونتاج CapCut للريلز والتيك توك: مقاطع 9:16، قطع واقع على البيت، وكابشن يتقرا من غير صوت.</p>
         <p class="edit-ask" data-en="No clips are embedded here — ask for samples on Telegram.">مفيش مقاطع محطوطة على الصفحة — اطلب نماذج على تيليجرام.</p>
         <a class="btn btn--ink magnetic" href="https://t.me/ump_h" target="_blank" rel="noopener noreferrer" data-cur="ابعث" data-cur-en="Send">
           <span class="btn-flip"><span class="flip-a" data-en="Ask for samples">اطلب نماذج</span><span class="flip-b" aria-hidden="true" data-en="Ask for samples">اطلب نماذج</span></span>
@@ -3114,7 +3123,7 @@ html[lang="en"] .footer-clock .lbl { letter-spacing: .08em; }
       var vh = window.innerHeight, y = window.pageYOffset || 0;
       var vt = M.wordTop - y;                 /* wordmark top, viewport coords */
       var ct = M.cY - y;                      /* contact headline bottom, viewport coords */
-      var inFoot = (vt < vh * 0.62) || (y >= Math.max(0, root.scrollHeight - vh) - 2);
+      var inFoot = (vt < vh * 0.62) || (y >= Math.max(0, root.scrollHeight - vh) - 28);
       var inContact = !inFoot && ((y + vh * 0.6) > M.contactTop);
       var next = inFoot ? 'footer' : (inContact ? 'contact' : 'home');
       if (next === M.place) return false;
@@ -3458,22 +3467,22 @@ html[lang="en"] .footer-clock .lbl { letter-spacing: .08em; }
         after(function () {
           btn.classList.remove('is-hit');
           fig.classList.remove('is-fire-both');
-          after(function () { cls('is-shoot', false); }, 140);
-        }, 440);
-      }, 430);
+        }, 260);
+      }, 300);
       after(function () {
+        /* let him head back home while the page moves on */
         cls('is-dual', false);
         M.override = { x: home.x, y: home.y };
         kick();
+        if (done) done();
         after(function () {
           M.override = null;
           cls('is-shoot', false); cls('is-fire-both', false); cls('is-dual', false);
           M.busy = false;
           decidePlace(true);
           kick();
-          if (done) done();
-        }, 780);
-      }, 1010);
+        }, 470);
+      }, 620);
     }
 
     /* ---------- footer wordmark: sit -> tap -> fall -> spring -> two shots ---------- */
